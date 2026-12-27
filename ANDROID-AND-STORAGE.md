@@ -36,3 +36,5 @@ out=$(mktemp -d)
 swiftc PlayCover/Model/GameStorage.swift Tests/GameStorage/main.swift -o "$out/storage" && "$out/storage"
 swiftc PlayCover/Model/GameStorage.swift PlayCover/Model/AndroidLauncher.swift Tests/AndroidLauncher/main.swift -o "$out/android" && "$out/android"
 ```
+
+To test a second volume, pass an existing writable folder as the first argument to the storage executable. For example, run `"$out/storage" "/Volumes/External Drive"`. The test creates a unique temporary directory inside the selected folder and removes its own fixtures on normal exit. It also covers a manually linked Documents directory without a GameID marker.
