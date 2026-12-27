@@ -64,6 +64,9 @@
 		92EE06D0274EA433002C907B /* BaseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EE06CF274EA433002C907B /* BaseApp.swift */; };
 		92EE06D4274EA604002C907B /* PlayAppView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EE06D3274EA604002C907B /* PlayAppView.swift */; };
 		92EE06DA274EB009002C907B /* PlayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EE06D9274EB009002C907B /* PlayApp.swift */; };
+		CA1F06DA274EB009002C9072 /* AndroidLauncher.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1F06D9274EB009002C9072 /* AndroidLauncher.swift */; };
+		CA1F06DA274EB009002C9071 /* GameActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1F06D9274EB009002C9071 /* GameActions.swift */; };
+		CA1F06DA274EB009002C9070 /* GameStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1F06D9274EB009002C9070 /* GameStorage.swift */; };
 		92EE06DE274EC09F002C907B /* Entitlements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92EE06DD274EC09F002C907B /* Entitlements.swift */; };
 		92F8500A27675124005CE6BE /* AppIntegrity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92F8500927675124005CE6BE /* AppIntegrity.swift */; };
 		A25930F42C49E2BC0006C91C /* PlayAppVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = A25930F32C49E2BC0006C91C /* PlayAppVM.swift */; };
@@ -174,6 +177,9 @@
 		92EE06CF274EA433002C907B /* BaseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseApp.swift; sourceTree = "<group>"; };
 		92EE06D3274EA604002C907B /* PlayAppView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayAppView.swift; sourceTree = "<group>"; };
 		92EE06D9274EB009002C907B /* PlayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayApp.swift; sourceTree = "<group>"; };
+		CA1F06D9274EB009002C9072 /* AndroidLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidLauncher.swift; sourceTree = "<group>"; };
+		CA1F06D9274EB009002C9071 /* GameActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameActions.swift; sourceTree = "<group>"; };
+		CA1F06D9274EB009002C9070 /* GameStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStorage.swift; sourceTree = "<group>"; };
 		92EE06DD274EC09F002C907B /* Entitlements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entitlements.swift; sourceTree = "<group>"; };
 		92F8500927675124005CE6BE /* AppIntegrity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntegrity.swift; sourceTree = "<group>"; };
 		A25930F32C49E2BC0006C91C /* PlayAppVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayAppVM.swift; sourceTree = "<group>"; };
@@ -291,6 +297,9 @@
 			children = (
 				92EE06CF274EA433002C907B /* BaseApp.swift */,
 				92EE06D9274EB009002C907B /* PlayApp.swift */,
+				CA1F06D9274EB009002C9072 /* AndroidLauncher.swift */,
+				CA1F06D9274EB009002C9071 /* GameActions.swift */,
+				CA1F06D9274EB009002C9070 /* GameStorage.swift */,
 				923421F6275F40300030CD7D /* AppContainer.swift */,
 				92ECD8AD274E787200DB7AC6 /* AppInfo.swift */,
 				9286D295273A7E4200958DD3 /* AppSettings.swift */,
@@ -668,6 +677,9 @@
 				6E7CA16728B4EEAE00216CD8 /* KeymapData.swift in Sources */,
 				6ED6ACA428A949A30040D234 /* AppSettingsView.swift in Sources */,
 				92EE06DA274EB009002C907B /* PlayApp.swift in Sources */,
+				CA1F06DA274EB009002C9072 /* AndroidLauncher.swift in Sources */,
+				CA1F06DA274EB009002C9071 /* GameActions.swift in Sources */,
+				CA1F06DA274EB009002C9070 /* GameStorage.swift in Sources */,
 				B429B2642DC204FA001FF7D9 /* VersionCheck.swift in Sources */,
 				53F50C4926E3CA42007AD2D3 /* AppLibraryView.swift in Sources */,
 				6E66B0D1289F57B00099B907 /* Documentation.docc in Sources */,

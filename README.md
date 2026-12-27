@@ -31,6 +31,8 @@
   </p>
 </div>
 
+**Fork preview** · [Play with Android and manage game data on external drives](ANDROID-AND-STORAGE.md)
+
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 

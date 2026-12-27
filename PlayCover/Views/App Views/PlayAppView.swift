@@ -13,6 +13,7 @@ struct PlayAppView: View {
     @Binding var isList: Bool
 
     @StateObject var viewModel: PlayAppVM
+    @ObservedObject private var actions = GameActions.shared
 
     var body: some View {
         PlayAppConditionalView(selectedBackgroundColor: $selectedBackgroundColor,
@@ -24,7 +25,8 @@ struct PlayAppView: View {
             .gesture(TapGesture(count: 2).onEnded {
                 // Launch the app from a separate thread (allow us to Sayori it if needed)
                 Task(priority: .userInitiated) {
-                    if !viewModel.app.isStarting {
+                    if !viewModel.app.isStarting && !actions.busy &&
+                        actions.activeGame != viewModel.app.info.bundleIdentifier {
                         viewModel.showStartingProgress = true
                         await viewModel.app.launch()
                         viewModel.showStartingProgress = false
@@ -34,7 +36,29 @@ struct PlayAppView: View {
             .simultaneousGesture(TapGesture().onEnded {
                 selected = viewModel.app
             })
+            .overlay {
+                if actions.workingGame == viewModel.app.info.bundleIdentifier {
+                    ProgressView().padding(8).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+                }
+            }
             .contextMenu {
+                if actions.activeGame == viewModel.app.info.bundleIdentifier {
+                    Button("Stop Android Bridge", systemImage: "stop.circle") { actions.stop() }
+                } else {
+                    Button("Play with Android", systemImage: "iphone") {
+                        Task { await actions.android(viewModel.app) }
+                    }
+                    .disabled(actions.busy || actions.activeGame != nil)
+                }
+                Menu(actions.busy ? "Working…" : "Game Storage") {
+                    ForEach(GameStorage.Action.allCases, id: \.self) { action in
+                        Button(action.rawValue) {
+                            Task { await actions.storage(action, app: viewModel.app) }
+                        }
+                    }
+                }
+                .disabled(actions.busy || actions.activeGame == viewModel.app.info.bundleIdentifier)
+                Divider()
                 Button("playapp.settings", systemImage: "gear", action: {
                     viewModel.showSettings.toggle()
                 })
@@ -69,6 +93,7 @@ struct PlayAppView: View {
                     Task { await Uninstaller.uninstallPopup(viewModel.app) }
                 })
             }
+            .disabled(actions.workingGame == viewModel.app.info.bundleIdentifier)
             .alert("alert.app.preferences", isPresented: $viewModel.showClearPreferencesAlert) {
                 Button("button.Proceed", role: .destructive) {
                     deletePreferences(app: viewModel.app.info.bundleIdentifier)

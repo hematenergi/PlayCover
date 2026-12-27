@@ -61,9 +61,16 @@ class PlayApp: BaseApp {
     lazy var container = AppContainer(bundleId: info.bundleIdentifier)
 
     // MARK: - Launch
-    func launch() async {
+    func launch(androidFolder: URL? = nil) async {
+        guard !isStarting else { return }
+        defer { isStarting = false }
         do {
             isStarting = true
+
+            try GameStorage(info.bundleIdentifier).checkLaunch()
+            if androidFolder != nil && !hasPlayTools() {
+                throw GameStorage.Failure("Enable PlayTools for this game before starting Android control.")
+            }
 
             if prohibitedToPlay {
                 await clearAllCache()
@@ -104,7 +111,9 @@ class PlayApp: BaseApp {
                 // Clear any debug-related env vars that could affect the launched app
                 self.clearDebugAffectingEnvironment()
 
-                if settings.openWithLLDB {
+                if let folder = androidFolder {
+                    try await GameActions.shared.start(folder, game: info.bundleIdentifier)
+                } else if settings.openWithLLDB {
                     try Shell.lldb(executable, withTerminalWindow: settings.openLLDBWithTerminal)
                 } else {
                     // The bundle may have been modified and re-signed above, so rebuild the
@@ -115,7 +124,6 @@ class PlayApp: BaseApp {
                     runAppExec() // Splitting to reduce complexity
                 }
             }
-            isStarting = false
         } catch {
             Log.shared.error(error)
         }
